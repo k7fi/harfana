@@ -41,6 +41,7 @@ tmp/
 
 # Local tooling & runtime state
 .tools/
+.vite/
 *.pid
 *.seed
 *.pid.lock
