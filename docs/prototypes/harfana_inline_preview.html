@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .t-neon {
+      --bg: #0D0B18; --card: #1B1534; --border: #5B2EFF; --text: #FFFFFF; --muted: #B8B0DC;
+      --tile-bg: #1B1534; --tile-border: #2D9CFF; --tile-text: #FFFFFF; --tile-shadow: 0 4px 0 #3A1CA8;
+      --sel-bg: #5B2EFF; --sel-border: #FFC83D; --sel-text: #FFFFFF; --accent: #1DD3B0; --accent-txt: #06201B;
+    }
+    .t-majlis {
+      --bg: #0E2F25; --card: #194E3F; --border: #D4A84F; --text: #FFFDF7; --muted: #C6E2D6;
+      --tile-bg: #FFF8E7; --tile-border: #D9CBA8; --tile-text: #1E1915; --tile-shadow: 0 5px 0 #B8A379;
+      --sel-bg: #FFC83D; --sel-border: #FFFDF7; --sel-text: #1E1915; --accent: #FFC83D; --accent-txt: #1E1708;
+    }
+    .t-minimal {
+      --bg: #F6F4EE; --card: #FFFFFF; --border: #18181B; --text: #18181B; --muted: #52525B;
+      --tile-bg: #FFFFFF; --tile-border: #18181B; --tile-text: #18181B; --tile-shadow: 0 4px 0 #18181B;
+      --sel-bg: #2D9CFF; --sel-border: #18181B; --sel-text: #FFFFFF; --accent: #5B2EFF; --accent-txt: #FFFFFF;
+    }
+    .mini-tile {
+      background: var(--tile-bg); color: var(--tile-text); border: 2px solid var(--tile-border);
+      box-shadow: var(--tile-shadow); border-radius: 14px;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    }
+    .mini-tile.active {
+      background: var(--sel-bg); color: var(--sel-text); border-color: var(--sel-border);
+      transform: translateY(-7px) scale(1.06);
+    }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-2">
+  <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 shadow-sm space-y-3">
+    <!-- Top Bar: Theme Switcher + Quick Screen Tabs -->
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5">
+        <span class="px-2 py-0.5 rounded-lg text-xs font-black text-white" style="background:#5B2EFF">حرفنة</span>
+        <span class="text-xs font-extrabold">معاينة تفاعلية سريعة للتوجهات الثلاثة:</span>
+      </div>
+      <div class="flex items-center gap-1">
+        <button onclick="switchMiniTheme('neon')" id="mBtn-neon" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border">A. Neon Play</button>
+        <button onclick="switchMiniTheme('majlis')" id="mBtn-majlis" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border">B. Premium Majlis</button>
+        <button onclick="switchMiniTheme('minimal')" id="mBtn-minimal" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border">C. Modern Minimal</button>
+      </div>
+    </div>
+
+    <!-- Interactive Stage Box -->
+    <div id="miniStage" class="t-majlis rounded-2xl p-3.5 border-2 transition-all" style="background:var(--bg); color:var(--text); border-color:var(--border);">
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+        <!-- Right Side: Connected Word + Segmented RTL Tiles -->
+        <div class="sm:col-span-7 text-center space-y-2.5">
+          <div class="flex items-center justify-between text-xs px-1">
+            <span class="font-bold" style="color:var(--muted)">👩‍🎨 دور سارة ★ (95ن) • ⏱️ 12ث</span>
+            <span id="miniPtsBadge" class="px-2 py-0.5 rounded-full font-extrabold" style="background:var(--accent); color:var(--accent-txt);">+35ن معلقة</span>
+          </div>
+
+          <!-- Connected Word + RTL Tiles -->
+          <div class="py-1.5 px-4 rounded-xl inline-block border" style="background:var(--card); border-color:var(--border);">
+            <span id="miniConnectedWord" class="text-2xl font-black tracking-wide">خَيْت</span>
+            <span id="miniDiffSub" class="block text-xs" style="color:var(--muted)">تبديل الحرف 1: ح ⬅️ خ</span>
+          </div>
+
+          <div id="miniTilesRow" class="flex items-center justify-center gap-2 pt-1" dir="rtl"></div>
+        </div>
+
+        <!-- Left Side: Quick Letter Picker + Action Buttons -->
+        <div class="sm:col-span-5 space-y-2">
+          <div class="text-xs font-extrabold" style="color:var(--muted)">اختر حرفاً بديلاً (شامل «ة» و«ى»):</div>
+          <div id="miniLettersGrid" class="grid grid-cols-5 gap-1" dir="rtl"></div>
+          <div class="grid grid-cols-12 gap-1.5 pt-1">
+            <button onclick="triggerMiniChallenge()" class="col-span-5 py-2 rounded-xl text-xs font-black text-white" style="background:#FF3B5C;">🚨 اعترض!</button>
+            <button onclick="submitMiniWord()" class="col-span-7 py-2 rounded-xl text-xs font-black" style="background:var(--accent); color:var(--accent-txt);">✅ اعتمد الكلمة</button>
+          </div>
+          <div id="miniStatusMsg" class="text-xs font-bold text-center truncate" style="color:var(--muted)">انقر على أي بلاطة أو حرف لتجربة الحركة</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MINI_LETTERS = ['خ','ز','ب','ص','ل','م','ن','و','ة','ى'];
+    const MINI_PTS = {'خ':35,'ز':35,'ب':10,'ص':20,'ل':10,'م':10,'ن':10,'و':10,'ة':15,'ى':15};
+    let mState = { theme: 'majlis', word: ['ح','ي','ت'], slot: 0, pending: 'خ' };
+
+    function switchMiniTheme(t) {
+      mState.theme = t;
+      const st = document.getElementById('miniStage');
+      st.className = `t-${t} rounded-2xl p-3.5 border-2 transition-all`;
+      renderMini();
+    }
+
+    function selectMiniSlot(i) {
+      mState.slot = i;
+      renderMini();
+    }
+
+    function pickMiniChar(ch) {
+      mState.pending = ch;
+      document.getElementById('miniStatusMsg').textContent = `معاينة استبدال الحرف ${mState.slot + 1} بـ «${ch}» (+${MINI_PTS[ch]}ن)`;
+      renderMini();
+    }
+
+    function submitMiniWord() {
+      if (mState.pending) {
+        mState.word[mState.slot] = mState.pending;
+        document.getElementById('miniStatusMsg').textContent = `✅ تم اعتماد «${mState.word.join('')}»! (تفاعل تجريبي)`;
+        renderMini();
+      }
+    }
+
+    function triggerMiniChallenge() {
+      document.getElementById('miniStatusMsg').textContent = `🚨 إنذار محكمة الكلمات: فهد اعترض على «${getPreviewArr().join('')}»!`;
+    }
+
+    function getPreviewArr() {
+      const a = [...mState.word];
+      if (mState.pending) a[mState.slot] = mState.pending;
+      return a;
+    }
+
+    function renderMini() {
+      ['neon','majlis','minimal'].forEach(t => {
+        const b = document.getElementById('mBtn-' + t);
+        b.className = mState.theme === t
+          ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold border-2 border-[#5B2EFF] bg-[#5B2EFF] text-white'
+          : 'px-2.5 py-1 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]';
+      });
+      const arr = getPreviewArr();
+      document.getElementById('miniConnectedWord').textContent = arr.join('');
+      const pts = MINI_PTS[mState.pending] || 10;
+      document.getElementById('miniPtsBadge').textContent = `+${pts}ن معلقة`;
+      document.getElementById('miniDiffSub').textContent = `تبديل الحرف ${mState.slot + 1}: ${mState.word[mState.slot]} ⬅️ ${mState.pending}`;
+
+      document.getElementById('miniTilesRow').innerHTML = arr.map((ch, idx) => `
+        <button onclick="selectMiniSlot(${idx})" class="mini-tile ${idx === mState.slot ? 'active' : ''} w-12 h-14 flex flex-col items-center justify-center">
+          <span class="text-lg font-black leading-none">${ch}</span>
+          <span class="text-xs font-bold opacity-80 mt-0.5">${idx === mState.slot ? 'محدد ▲' : `حرف ${idx+1}`}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('miniLettersGrid').innerHTML = MINI_LETTERS.map(ch => `
+        <button onclick="pickMiniChar('${ch}')" class="py-1 px-1 rounded-lg border text-xs font-black flex flex-col items-center ${mState.pending === ch ? 'ring-2 ring-amber-400' : ''}" style="background:var(--card); border-color:var(--border);">
+          <span>${ch}</span>
+          <span class="text-xs opacity-75">+${MINI_PTS[ch]}</span>
+        </button>
+      `).join('');
+    }
+    renderMini();
+  </script>
+</body>
+</html>
