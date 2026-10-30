@@ -1,48 +1,71 @@
 # حالة المشروع — حرفنة (Harfana Project Status)
 
+## تدقيق القبول المستقل — 30 أكتوبر 2026
+
+**READY TO MERGE للواجهة التأسيسية Milestone 1 فقط** بعد إصلاح عيوب مؤكدة وإعادة التحقق. لم يتم commit أو staging أو دمج أو نشر.
+
+- TypeScript: PASS؛ Vitest: **59/59** (أربعة ملفات)؛ production build: PASS.
+- متصفح Edge/Chromium: **72/72** مجموعة تحقق على 390×844 و768×1024 و1440×900؛ صفر أخطاء page/console وHTTP فاشل في التشغيل النهائي.
+- فحص بصري: **18/18** (ثلاثة ثيمات × طورين × ثلاثة مقاسات)، مع فحص حدود جميع أزرار اللعب ووضوح حروف اليد. فحص ملفات dist: **3/3** على خادم مؤقت 19080 أُغلق بعد الاختبار.
+- مراجعة وكيل QA مستقل للقراءة فقط: READY TO MERGE لشريحة الواجهة المحلية المعلنة كمحاكاة.
+- الإصلاحات: أوزان 15 حرفًا وفق GDD، منع حرف خارج اليد واستعادة تحديد صالح بعد الرفض، حماية المكافأة واليد أثناء معاينة المحكمة، تطبيق رصيد الصفر واختيار الطور، اختصارات عربية وأرقام تعمل بعد تركيز الأزرار، احتواء اللعب في الشاشة مع لوحة تفاصيل ثانوية، وتوضيح المحاكاة.
+- لم تُغيّر سياسات PROVISIONAL ولم تُنفذ المحكمة النهائية. المؤقت الحي وتناوب الدور والانضمام والمزامنة والنتائج غير منفذة؛ القيم المعروضة واللاعبون محاكاة. نجاح الواجهة لا يثبت جاهزية اللعبة الكاملة.
+- مصدر القبول: [QA_ACCEPTANCE_M1.md](./QA_ACCEPTANCE_M1.md). أدلة الجلسة: C:/Users/hemob/Documents/Codex/2026-10-30/referenced-chatgpt-conversation-this-is-an-2/outputs.
+- كانت شجرة العمل غير نظيفة قبل التدقيق، وملفات التطبيق untracked أصلًا. لا تنسب كامل التغييرات إلى هذه الجلسة؛ قائمة ملفاتها في files-changed.txt.
+- لم يُمس مشروع habd-x-habd أو Cloudflare أو 8080/18080. خادم 5173 الموجود سابقًا تُرك كما هو.
+
+إعادة فحص المتصفح من جذر المستودع: tools/node.cmd tools/qa/milestone1-browser.mjs <مجلد-الأدلة>. يتطلب خادم Vite الموجود على 127.0.0.1:5173 ومسار Playwright الموثق. يستخدم المتصفح تفاعلات الواجهة، وتُقرأ وحدة الحالة ذات رابط Vite الفعلي للتأكيد؛ لا تُحقن حالة نجاح.
+
+الخطوة التالية: مراجعة المالك لشريحة Milestone 1 وتجهيز التغييرات للالتزام والدمج؛ ثم حسم السياسات وبدء المرحلة التالية، دون اعتبار المحاكاة لعبًا جماعيًا جاهزًا.
+
+---
+
+
 **آخر تحديث:** 2026-10-30
-**المرحلة الحالية:** المرحلة 1 — تأسيس المستودع، توثيق محددات الاستضافة، ومزامنة GitHub للتسليم إلى OpenAI Codex (مكتملة ✅)
-**مستودع GitHub الخاص:** `https://github.com/k7fi/harfana` (Private — الفرع `main` مربوط بـ `origin/main`)
-**حالة الكود التطبيقي:** لم يبدأ بعد (0% — لا يوجد كود مصدري أو حزم مثبتة)
+**المرحلة الحالية:** المرحلة 2 (Milestone 1) — تأسيس الواجهة الأمامية، نظام التصميم ذو الـ 3 ثيمات، الإملاء العربي الهجين، والشاشات التفاعلية 1–5 (مكتملة وجاهزة للمراجعة على الفرع `task/phase2-frontend-foundation` ✅)
+**الفرع النشط الحالي:** `task/phase2-frontend-foundation` *(لم يتم الدمج في `main` بانتظار مراجعة مالك المنتج)*
+**مستودع GitHub الخاص:** `https://github.com/k7fi/harfana` (`Private`)
+**خادم التطوير والمعاينة المحلي:** `http://127.0.0.1:5173/` (`strictPort: true` — معزول تماماً عن منافذ `habd-x-habd` وهي `8080` و`18080`)
 
 ---
 
-## 1. ما تم إنجازه والتحقق منه (Verified Completed Work)
+## 1. ما تم إنجازه والتحقق منه في المرحلة التأسيسية الأولى (Milestone 1 Completed Work)
 
-1. **عزل المشروع والمستودع المحلي (Repository & Project Isolation):**
-   - يعمل المشروع حصرياً داخل `C:\Users\hemob\OneDrive\Desktop\projects\harfana` على الفرع الرئيسي `main`.
-   - تم التحقق من استبعاد جميع الأسرار، ملفات البيئة (`.env*`)، الاعتماديات (`node_modules/`)، ومخرجات البناء والاختبار عبر [`.gitignore`](../.gitignore).
-   - لم يتم المساس بأي مشروع مجاور، وبقي مشروع `habd-x-habd` ونطاقه الإنتاجي `habdxhabd.online` دون أي تغيير.
-2. **إعداد ومزامنة مستودع GitHub الخاص (Verified GitHub Synchronization):**
-   - تم إنشاء المستودع الخاص `https://github.com/k7fi/harfana` وضبطه كـ `origin` (`https://github.com/k7fi/harfana.git`).
-   - تمت المصادقة الرسمية عبر **Git Credential Manager** للحساب `k7fi`.
-   - تم التحقق من خلو المستودع البعيد قبل الرفع، ثم رفع الـ Commit التأسيسي الأول (`f99e08e766de3f2ce745c6043e5e0c0fce30e335`) إلى `origin/main` والتحقق من تطابق الـ SHA، ثم توثيق حالة المزامنة النهائية.
-3. **توثيق محددات الاستضافة والعزل المعماري (`ADR-005` و `ADR-006`):**
-   - تم توثيق البنية الحالية والمستقبلية في [`docs/ARCHITECTURE.md`](./ARCHITECTURE.md) و [`docs/DECISIONS.md`](./DECISIONS.md) و [`AGENTS.md`](../AGENTS.md):
-     - النطاق الإنتاجي القائم: `habdxhabd.online` المخصص للعبة `habd-x-habd` (منفذ `8080` للإنتاج و `18080` للتطوير).
-     - الاسم المضيف المستقبلي المقترح للعبة «حرفنة»: `harfana.habdxhabd.online`.
-     - بقاء اللعبتين تطبيقين مستقلين تماماً في العمليات، المنافذ (تخصيص منافذ مستقلة لـ Harfana مثل `5173` للتطوير، `19080` للاختبارات، و `8090` كمنفذ خدمة مستقبلي مقترح)، وحدود الأمان.
-     - توثيق Cloudflare Tunnel كجزء من البنية التحتية القائمة، مع تأكيد أن التوجيه النهائي وخادم المزامنة الجماعية (`ADR-004`) هي **اعتبارات معمارية غير منفذة ولم تُعتمد بعد**.
-4. **توثيق النقص في وثيقة التصميم الأصلية (Missing Sections 1–11):**
-   - تم التوثيق الصريح في [`docs/GAME_DESIGN_SPEC.md`](./GAME_DESIGN_SPEC.md) بأن الملف الأصلي المزود يبدأ بـ `<!-- ... existing code ... -->` عند الصفوف `9–11` من جدول الشاشات يليه القسم 12 كاملاً، وأن **الأقسام 1 إلى 11 (بما فيها القواعد التفصيلية، أوزان الحروف، القسمان 11.1 و 11.2، والشاشات 1–8)** مفقودة من الملف المزود ولم يتم اختلاقها من الذاكرة.
+1. **استرجاع وتضمين وثيقة التصميم الكاملة v2.0 والنموذج البصري المعتمد داخل المستودع:**
+   - تم تحديث [`docs/GAME_DESIGN_SPEC.md`](./GAME_DESIGN_SPEC.md) بنسخة **GDD v2.0 الكاملة** مع ترويسة توضح بدقة التمييز بين القواعد المعتمدة (`APPROVED`) والسياسات المؤقتة (`PROVISIONAL`).
+   - تم حفظ النموذج البصري التفاعلي المعتمد في [`docs/prototypes/harfana_design_exploration.html`](./prototypes/harfana_design_exploration.html) و[`docs/prototypes/harfana_inline_preview.html`](./prototypes/harfana_inline_preview.html).
+2. **أغلفة الأدوات الذكية وتأسيس تطبيق React + TypeScript + Vite + Tailwind + Zustand + Vitest:**
+   - تم إنشاء أغلفة أوامر ذكية ([`tools/node.cmd`](../tools/node.cmd)، [`tools/npm.cmd`](../tools/npm.cmd)، [`tools/pnpm.cmd`](../tools/pnpm.cmd)، [`tools/git.cmd`](../tools/git.cmd)) تتحقق من `PATH` العام أولاً ثم المسارات القياسية لـ Windows ثم بيئة التشغيل المحلية الاحتياطية.
+   - تم ضبط [`vite.config.ts`](../vite.config.ts) للعمل حصرياً على `127.0.0.1:5173` (`strictPort: true`).
+3. **نظام التصميم متعدد الثيمات والمكونات التفاعلية (`WS-1`):**
+   - تنفيذ التوجهات البصرية الثلاثة المعتمدة (`⚡ نيون بلاي`، `☕ المجلس الفاخر`، `✨ البساطة العصرية`) في [`src/styles/index.css`](../src/styles/index.css) و[`src/constants/themes.ts`](../src/constants/themes.ts).
+   - بناء الحاوية المتجاوبة [`ResponsiveShell.tsx`](../src/components/layout/ResponsiveShell.tsx) (`dir="rtl"`, `100dvh`) ومكونات ساحة الكلمة ([`ConnectedWordView.tsx`](../src/components/word-board/ConnectedWordView.tsx)، [`RtlLetterTiles.tsx`](../src/components/word-board/RtlLetterTiles.tsx)، [`WordHistoryTrail.tsx`](../src/components/word-board/WordHistoryTrail.tsx)) ولوحات الحروف ([`InventoryDock.tsx`](../src/components/docks/InventoryDock.tsx)، [`OpenKeyboardDock.tsx`](../src/components/docks/OpenKeyboardDock.tsx) بـ **30 حرفاً عربياً قابلاً للاختيار شاملة `ة` و`ى`** وبدون أي `<input type="text">`، و[`ActionControlBar.tsx`](../src/components/docks/ActionControlBar.tsx)).
+4. **منطق الإملاء العربي الهجين، المكافآت المعلقة، والسياسات المؤقتة (`WS-2B`):**
+   - تنفيذ الـ 30 حرفاً عربياً في [`src/constants/arabicLetters.ts`](../src/constants/arabicLetters.ts) مع وسم نقاط ندرة `ى` بـ **`PROVISIONAL`** (`alifMaqsuraRarityPoints`).
+   - تنفيذ دوال الإملاء العربي الهجين في [`src/utils/arabicOrthography.ts`](../src/utils/arabicOrthography.ts) (`unifyHamza`, `flexibleTaMarbuta`, التحقق من تبديل حرف واحد، منع تكرار الكلمات، ودعم الوقت المفتوح `maxMatchDurationMin: null`).
+   - بناء متجر [`src/store/useGameStore.ts`](../src/store/useGameStore.ts) مع إدارة المكافآت المعلقة (`pendingReward`) وهيكل السياسات المؤقتة (`ProvisionalRulePolicies` بما فيها `rejectedWordInventoryPolicy`).
+5. **بناء الشاشات الـ 6 وتجربة اللعب السريع والمخصص (`WS-3`):**
+   - تنفيذ الشاشات [`01_SplashScreen.tsx`](../src/components/screens/01_SplashScreen.tsx)، [`02_HomeScreen.tsx`](../src/components/screens/02_HomeScreen.tsx)، [`02b_PlaySelectScreen.tsx`](../src/components/screens/02b_PlaySelectScreen.tsx)، [`03_CreateMatchScreen.tsx`](../src/components/screens/03_CreateMatchScreen.tsx) (مع الإفصاح التدريجي، دعم `♾️ وقت مفتوح`، وشارات `PROVISIONAL`)، [`04_LobbyScreen.tsx`](../src/components/screens/04_LobbyScreen.tsx)، و[`05_ActiveMatchScreen.tsx`](../src/components/screens/05_ActiveMatchScreen.tsx) (شاملة نافذة معاينة الاعتراض التمهيدية الموسومة بـ `PROVISIONAL` دون تنفيذ سلوك محكمة نهائي في Milestone 1).
+6. **الاختبار الآلي والتحقق البصري عبر المتصفح (`WS-4`):**
+   - اجتياز فحص الأنواع (`tsc --noEmit` — 0 أخطاء)، واجتياز حزمة اختبارات `Vitest` بالكامل (**3 ملفات اختبار، 16/16 اختباراً ناجحاً**)، ونجاح البناء الإنتاجي (`vite build`).
+   - التحقق البصري عبر المتصفح (Playwright Chromium/Edge) على `http://127.0.0.1:5173/` لسطح المكتب (`1440x900`) والجوال (`390x844`) والتقاط 7 لقطات شاشة موثقة.
 
 ---
 
-## 2. القرارات المعلقة قبل أو أثناء المراحل القادمة (Unresolved Product & Architecture Decisions)
+## 2. السياسات المؤقتة قيد اعتماد مالك المنتج (`PROVISIONAL — Pending Product Sign-Off`)
 
-| الرقم | القرار / البند المعلق | الحالة | التأثير على العمل القادم |
+| البند | الحقل البرمجي في `RoomSettings` | القيمة الافتراضية المؤقتة | الحالة |
 | :--- | :--- | :--- | :--- |
-| **1** | **استكمال الأقسام (1–11) المفقودة في `docs/GAME_DESIGN_SPEC.md`** | معلق بانتظار الملف الكامل من المالك | يحتاج Codex إلى جدول أوزان ندرة الحروف الـ 28 (`+10/+20/+35`)، متغيرات CSS للثيمات الثلاثة (`11.1`)، وتفاصيل الشاشات `1–8` (`11.2`) أو الموافقة على قيم افتراضية قياسية. |
-| **2** | **اعتماد الحزمة التقنية للواجهة (`ADR-003`) للبدء بالمرحلة 2** | مقترح (`React + TS + Vite + Tailwind + Zustand + Vitest + Playwright`) | جاهز للتنفيذ فور تفويض المالك لـ Codex بتهيئة التطبيق وتثبيت الحزم. |
-| **3** | **اختيار خادم المزامنة الجماعية اللحظية (`ADR-004`)** | قرار معماري مفتوح (Node.js Authoritative Server مقابل Supabase مقابل Firebase) | لا يعيق المراحل `2–4` (بفضل عزل `useGameStore`)، لكن يجب حسمه قبل المرحلة 6. |
-| **4** | **معمارية النشر وتوجيه Cloudflare Tunnel (`ADR-006`)** | اعتبار معماري مستقبلي (`harfana.habdxhabd.online`) | مؤجل لما بعد اكتمال اللعبة واجتياز اختبارات القبول وموافقة المالك الصريحة. |
+| **نقاط ندرة الألف المقصورة (`ى`)** | `provisionalPolicies.alifMaqsuraRarityPoints` | `15` (`10 \| 15 \| 20`) | `PROVISIONAL` |
+| **مصير أوراق اليد عند رفض الكلمة** | `provisionalPolicies.rejectedWordInventoryPolicy` | `'restore_previous_hand'` | `PROVISIONAL` |
+| **سياسة كسر التعادل في المحكمة** | `provisionalPolicies.tieBreakerPolicy` | `'favor_accused'` | `PROVISIONAL` |
+| **تكلفة الاعتراض الخاطئ** | `provisionalPolicies.falseChallengePolicy` | `'lose_attempt_only_on_fail'` | `PROVISIONAL` |
+| **حد سحب حرف جديد (`-2` نقطة)** | `provisionalPolicies.drawLetterCostPolicy` | `'require_min_2_points'` | `PROVISIONAL` |
+| **رصيد البداية الاحتياطي** | `startingScore` | `0` (`0 \| 50 \| 100`) | `PROVISIONAL` |
 
 ---
 
-## 3. المهمة التالية الآمنة الموصى بها لـ OpenAI Codex (Exact Next Safe Task)
+## 3. المهمة التالية الموصى بها بعد مراجعة المالك (Milestone 2 Next Steps)
 
-**المهمة التالية (Phase 2A — Frontend Scaffold, Brand Theme & Arabic Orthography Core):**
-1. العمل في فرع قصير مثل `task/phase2-scaffold-and-orthography` داخل `C:\Users\hemob\OneDrive\Desktop\projects\harfana`.
-2. (بعد استلام الأقسام 1–11 من المالك أو تأكيد البدء بالقيم القياسية): تهيئة مشروع `React + TypeScript + Vite + Tailwind CSS + Zustand + Vitest` مع ضبط خادم التطوير على منفذ محلي معزول (`127.0.0.1:5173`) بعيداً عن `8080` و `18080`.
-3. إعداد خطوط `Alexandria` و `Cairo` وألوان هوية «حرفنة» (`#5B2EFF`, `#2D9CFF`, `#1DD3B0`, `#FFC83D`) ومتغيرات الثيمات الثلاثة (`neon`, `board`, `scandi`) وحاوية `ResponsiveShell.tsx` (`dir="rtl"`, `100dvh`).
-4. تنفيذ عقد البيانات في `src/types/game.types.ts` ودوال الإملاء العربي في `src/utils/arabicOrthography.ts` (توحيد الهمزات، مرونة التاء المربوطة، التحقق من تغيير حرف واحد فقط من اليمين لليسار، ومنع تكرار الكلمات في `wordHistory`) مع اختبارات وحدة شاملة عبر `Vitest`.
+1. مراجعة مالك المنتج للفرع `task/phase2-frontend-foundation` ولقطات الشاشة والمعاينة الحية على `http://127.0.0.1:5173/` واعتماد دمج الفرع في `main`.
+2. حسم السياسات المؤقتة (`PROVISIONAL`) الخاصة بالمحكمة ونقاط ندرة `ى` ومصير أوراق اليد عند الرفض للبدء في **Milestone 2 (شاشات الاعتراض، المرافعة، التصويت المباشر، حسم الحكم، وشاشات تتويج الفائزين)**.

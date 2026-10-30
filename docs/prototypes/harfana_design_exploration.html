@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حرفنة (Harfana) — استوديو استكشاف التوجهات البصرية الثلاثة</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Theme-scoped design tokens (no :root overrides per Generative UI standard) */
+    .theme-neon {
+      --h-bg-main: #0D0B18;
+      --h-bg-secondary: #181230;
+      --h-surface-card: rgba(33, 27, 62, 0.90);
+      --h-surface-elevated: #261E4A;
+      --h-border: #5B2EFF;
+      --h-border-subtle: rgba(91, 46, 255, 0.45);
+      --h-text-primary: #F8F9FA;
+      --h-text-muted: #B8B0DC;
+      --h-accent-primary: #1DD3B0;
+      --h-accent-primary-text: #06201B;
+      --h-accent-secondary: #5B2EFF;
+      --h-accent-sky: #2D9CFF;
+      --h-accent-gold: #FFC83D;
+      --h-accent-alert: #FF3B5C;
+      --h-tile-bg: #1B1534;
+      --h-tile-border: #2D9CFF;
+      --h-tile-shadow: 0 5px 0 #3A1CA8, 0 0 18px rgba(45, 156, 255, 0.32);
+      --h-tile-text: #FFFFFF;
+      --h-tile-selected-bg: #5B2EFF;
+      --h-tile-selected-border: #FFC83D;
+      --h-tile-selected-text: #FFFFFF;
+      --h-card-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      --h-btn-shadow: 0 4px 18px rgba(29, 211, 176, 0.38);
+      --h-radius-card: 18px;
+      --h-radius-tile: 16px;
+    }
+
+    .theme-majlis {
+      --h-bg-main: #0E2F25;
+      --h-bg-secondary: #154235;
+      --h-surface-card: #194E3F;
+      --h-surface-elevated: #21604E;
+      --h-border: #D4A84F;
+      --h-border-subtle: rgba(212, 168, 79, 0.45);
+      --h-text-primary: #FFFDF7;
+      --h-text-muted: #C6E2D6;
+      --h-accent-primary: #FFC83D;
+      --h-accent-primary-text: #1E1708;
+      --h-accent-secondary: #E85D4A;
+      --h-accent-sky: #4CC9F0;
+      --h-accent-gold: #FFC83D;
+      --h-accent-alert: #D92B2B;
+      --h-tile-bg: #FFF8E7;
+      --h-tile-border: #D9CBA8;
+      --h-tile-shadow: 0 6px 0 #B8A379, 0 8px 16px rgba(0, 0, 0, 0.42);
+      --h-tile-text: #1E1915;
+      --h-tile-selected-bg: #FFC83D;
+      --h-tile-selected-border: #FFFDF7;
+      --h-tile-selected-text: #1E1915;
+      --h-card-shadow: 0 6px 0 rgba(8, 25, 19, 0.78), 0 12px 24px rgba(0, 0, 0, 0.35);
+      --h-btn-shadow: 0 4px 0 #B37E16;
+      --h-radius-card: 20px;
+      --h-radius-tile: 14px;
+    }
+
+    .theme-minimal {
+      --h-bg-main: #F6F4EE;
+      --h-bg-secondary: #EAE6DC;
+      --h-surface-card: #FFFFFF;
+      --h-surface-elevated: #F3EFE6;
+      --h-border: #18181B;
+      --h-border-subtle: #18181B;
+      --h-text-primary: #18181B;
+      --h-text-muted: #52525B;
+      --h-accent-primary: #5B2EFF;
+      --h-accent-primary-text: #FFFFFF;
+      --h-accent-secondary: #1DD3B0;
+      --h-accent-sky: #2D9CFF;
+      --h-accent-gold: #FFC83D;
+      --h-accent-alert: #FF3B5C;
+      --h-tile-bg: #FFFFFF;
+      --h-tile-border: #18181B;
+      --h-tile-shadow: 0 5px 0 #18181B;
+      --h-tile-text: #18181B;
+      --h-tile-selected-bg: #2D9CFF;
+      --h-tile-selected-border: #18181B;
+      --h-tile-selected-text: #FFFFFF;
+      --h-card-shadow: 0 4px 0 #18181B;
+      --h-btn-shadow: 0 4px 0 #18181B;
+      --h-radius-card: 16px;
+      --h-radius-tile: 14px;
+    }
+
+    .harfana-stage {
+      background-color: var(--h-bg-main);
+      color: var(--h-text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .h-card {
+      background: var(--h-surface-card);
+      border: 2px solid var(--h-border-subtle);
+      border-radius: var(--h-radius-card);
+      box-shadow: var(--h-card-shadow);
+      transition: all 0.2s ease;
+    }
+
+    .h-card-elevated {
+      background: var(--h-surface-elevated);
+      border: 1.5px solid var(--h-border-subtle);
+      border-radius: 14px;
+    }
+
+    .h-btn-primary {
+      background: var(--h-accent-primary);
+      color: var(--h-accent-primary-text);
+      border: 2px solid var(--h-border);
+      box-shadow: var(--h-btn-shadow);
+      font-weight: 800;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .h-btn-primary:hover {
+      transform: translateY(-2px);
+    }
+    .h-btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .h-tile {
+      background: var(--h-tile-bg);
+      color: var(--h-tile-text);
+      border: 2.5px solid var(--h-tile-border);
+      border-radius: var(--h-radius-tile);
+      box-shadow: var(--h-tile-shadow);
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .h-tile.selected {
+      background: var(--h-tile-selected-bg);
+      color: var(--h-tile-selected-text);
+      border-color: var(--h-tile-selected-border);
+      transform: translateY(-8px) scale(1.06);
+    }
+
+    @keyframes tilePulseBounce {
+      0% { transform: translateY(-8px) scale(1.06); }
+      45% { transform: translateY(-13px) scale(1.15); }
+      100% { transform: translateY(-8px) scale(1.06); }
+    }
+
+    .h-tile.preview-bounce {
+      animation: tilePulseBounce 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes courtSiren {
+      0%, 100% { box-shadow: inset 0 0 0 2px #FF3B5C, 0 0 24px rgba(255, 59, 92, 0.35); }
+      50% { box-shadow: inset 0 0 0 3px #FFC83D, 0 0 28px rgba(255, 200, 61, 0.45); }
+    }
+
+    .siren-frame {
+      animation: courtSiren 1.2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-3 sm:p-5">
+
+  <!-- Top Studio Control Bar -->
+  <div class="max-w-7xl mx-auto space-y-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center font-black text-lg text-white" style="background: linear-gradient(135deg, #5B2EFF, #2D9CFF);">
+            ح
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-extrabold text-base sm:text-lg text-[var(--foreground)]">استوديو استكشاف تصميم «حرفنة» (Harfana UI/UX Explorer)</h1>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40">
+                نموذج استكشافي تفاعلي (Mock Exploration Only)
+              </span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              حرف واحد يقلب اللعبة • مقارنة التوجهات البصرية الثلاثة، الشاشات الـ 6، لوحة الـ 30 حرفاً عربياً (بما فيها ة و ى)، وتجربة الجوال مقابل سطح المكتب
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="soundToggleBtn" onclick="toggleSound()" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:opacity-90">
+            🔊 الصوت التفاعلي: مفعّل
+          </button>
+          <button onclick="resetDemoState()" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:opacity-90">
+            🔄 إعادة ضبط المحاكاة
+          </button>
+        </div>
+      </div>
+
+      <!-- Controls Grid: 1) Visual Direction, 2) Screen Selector, 3) Viewport Mode -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 pt-3">
+        <!-- 1. Theme Switcher (A / B / C) -->
+        <div class="lg:col-span-5 space-y-1.5">
+          <div class="text-xs font-bold text-[var(--muted-foreground)]">1. التوجه البصري (Visual Direction):</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="setTheme('neon')" id="themeBtn-neon" class="px-2.5 py-2 rounded-xl text-xs font-bold border text-right transition-all">
+              <div class="font-extrabold">A. Neon Play</div>
+              <div class="text-xs opacity-80">ليالي نيون حماسية</div>
+            </button>
+            <button onclick="setTheme('majlis')" id="themeBtn-majlis" class="px-2.5 py-2 rounded-xl text-xs font-bold border text-right transition-all">
+              <div class="font-extrabold">B. Premium Majlis</div>
+              <div class="text-xs opacity-80">طاولة الديوان الفاخرة</div>
+            </button>
+            <button onclick="setTheme('minimal')" id="themeBtn-minimal" class="px-2.5 py-2 rounded-xl text-xs font-bold border text-right transition-all">
+              <div class="font-extrabold">C. Modern Minimal</div>
+              <div class="text-xs opacity-80">صفاء الحروف المقروء</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Viewport / Comparison Switcher -->
+        <div class="lg:col-span-4 space-y-1.5">
+          <div class="text-xs font-bold text-[var(--muted-foreground)]">2. نمط العرض والمقارنة (Viewport & Compare):</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="setViewport('mobile')" id="vpBtn-mobile" class="px-2.5 py-2 rounded-xl text-xs font-bold border text-center transition-all">
+              📱 جوال (Mobile)
+              <div class="text-xs opacity-75">منطقة الإبهام</div>
+            </button>
+            <button onclick="setViewport('desktop')" id="vpBtn-desktop" class="px-2.5 py-2 rounded-xl text-xs font-bold border text-center transition-all">
+              💻 كمبيوتر (Desktop)
+              <div class="text-xs opacity-75">ساحة 3 أعمدة</div>
+            </button>
+            <button onclick="setViewport('compare')" id="vpBtn-compare" class="px-2.5 py-2 rounded-xl text-xs font-bold border text-center transition-all">
+              ⚖️ مقارنة الثلاثة
+              <div class="text-xs opacity-75">Side-by-Side</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Quick Game Mode Toggle -->
+        <div class="lg:col-span-3 space-y-1.5">
+          <div class="text-xs font-bold text-[var(--muted-foreground)]">3. طور لوحة الحروف (Active Dock):</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button onclick="setDockMode('inventory')" id="dockBtn-inventory" class="px-2.5 py-2 rounded-xl text-xs font-bold border text-center transition-all">
+              🃏 أوراق الحروف (7)
+              <div class="text-xs opacity-75">+10 / +15 / +20 / +35</div>
+            </button>
+            <button onclick="setDockMode('open')" id="dockBtn-open" class="px-2.5 py-2 rounded-xl text-xs font-bold border text-center transition-all">
+              🔓 الوضع الحر (30 حرفاً)
+              <div class="text-xs opacity-75">شامل «ة» و «ى»</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen Navigation Pills (The 6 Required Demonstrations) -->
+      <div class="pt-3 mt-3 border-t border-[var(--border)] flex items-center gap-1.5 flex-wrap">
+        <span class="text-xs font-bold text-[var(--muted-foreground)] ml-2">الشاشات الـ 6:</span>
+        <button onclick="setScreen('home')" id="scrBtn-home" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all">
+          1. الرئيسية (Home)
+        </button>
+        <button onclick="setScreen('playselect')" id="scrBtn-playselect" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all">
+          2. لعب سريع vs مخصص
+        </button>
+        <button onclick="setScreen('create')" id="scrBtn-create" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all">
+          3. إنشاء جلسة (الإفصاح التدريجي)
+        </button>
+        <button onclick="setScreen('match')" id="scrBtn-match" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all">
+          4. اللعب النشط ⭐ (Active Match)
+        </button>
+        <button onclick="setScreen('tiles')" id="scrBtn-tiles" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all">
+          5. البلاطات والـ 30 حرفاً (Tiles Lab)
+        </button>
+        <button onclick="setScreen('court')" id="scrBtn-court" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all">
+          6. الاعتراض والمحكمة والتصويت 🚨
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="hidden rounded-xl px-4 py-2.5 text-xs font-bold border flex items-center justify-between transition-all" style="background: linear-gradient(90deg, #5B2EFF, #2D9CFF); color: #FFFFFF; border-color: #FFC83D;">
+      <span id="toastText">تم تحديث المعاينة التجريبية</span>
+      <span class="text-xs opacity-80">[تفاعل تجريبي — Mock Preview]</span>
+    </div>
+
+    <!-- Main Dynamic Stage Container -->
+    <div id="mainStageContainer"></div>
+
+    <!-- Bottom Evaluation Matrix & Pending Product Owner Decisions -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h2 class="text-base font-extrabold text-[var(--foreground)]">📊 مصفوفة المقارنة والتوصية المعتمدة + القرارات المعلقة لمالك المنتج</h2>
+        <span class="text-xs text-[var(--muted-foreground)]">مرجع التصميم قبل بدء المرحلة 2 في OpenAI Codex</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-right border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-2.5 px-3">معيار التقييم</th>
+              <th class="py-2.5 px-3">A. Neon Play (ليالي نيون)</th>
+              <th class="py-2.5 px-3">B. Premium Majlis (طاولة الديوان)</th>
+              <th class="py-2.5 px-3">C. Modern Minimal (صفاء الحروف)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            <tr>
+              <td class="py-2.5 px-3 font-bold">وضوح القراءة العربية (Readability)</td>
+              <td class="py-2.5 px-3">⭐⭐⭐⭐ (ممتاز في الإضاءة المنخفضة، توهج النيون قد يتعب العين في الجلسات الطويلة)</td>
+              <td class="py-2.5 px-3">⭐⭐⭐⭐⭐ (الأفضل للبلاطات: حبر داكن `#1E1915` فوق عاجي دافئ `#FFF8E7` بتباين مريح جداً)</td>
+              <td class="py-2.5 px-3">⭐⭐⭐⭐⭐ (أعلى تباين نهاري حبري `#18181B` فوق أبيض ناصع `#FFFFFF`)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold">سهولة اللمس والاستخدام (Usability)</td>
+              <td class="py-2.5 px-3">⭐⭐⭐⭐⭐ (حلقات تحديد ساطعة وتغذية بصرية فورية للمؤقت والاعتراض)</td>
+              <td class="py-2.5 px-3">⭐⭐⭐⭐⭐ (الحافة السفلية الثلاثية الأبعاد `6px` تمنح إحساساً فيزيائياً واضحاً بارتفاع الحرف المحدد)</td>
+              <td class="py-2.5 px-3">⭐⭐⭐⭐⭐ (الظلال الهندسية الصلبة `0 5px 0 #18181B` تفصل العناصر بوضوح تام)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold">الجاذبية وروح الجمعات السعودية (Appeal)</td>
+              <td class="py-2.5 px-3">⭐⭐⭐⭐⭐ (مثالي للجيل الشاب ومقاطع TikTok/Reels الحماسية)</td>
+              <td class="py-2.5 px-3">⭐⭐⭐⭐⭐ (الأقرب لروح المجالس العائلية وألعاب الطاولة الفاخرة في السهرات)</td>
+              <td class="py-2.5 px-3">⭐⭐⭐⭐ (أنيق وعصري لكنه أقل درامية في لحظات المحكمة والاعتراض)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 30 Selectable Arabic Letters including ة and ى
+    const ARABIC_30_LETTERS = [
+      'أ','ب','ت','ث','ج','ح','خ','د','ذ','ر',
+      'ز','س','ش','ص','ض','ط','ظ','ع','غ','ف',
+      'ق','ك','ل','م','ن','ه','و','ي','ة','ى'
+    ];
+
+    const LETTER_RARITY = {
+      'أ': 10, 'ب': 10, 'ت': 10, 'ر': 10, 'س': 10, 'ع': 10, 'ل': 10, 'م': 10, 'ن': 10, 'و': 10, 'ي': 10,
+      'ة': 15, 'ى': 15,
+      'ج': 20, 'ح': 20, 'د': 20, 'ش': 20, 'ص': 20, 'ط': 20, 'ف': 20, 'ق': 20, 'ك': 20, 'ه': 20,
+      'ث': 35, 'خ': 35, 'ذ': 35, 'ز': 35, 'ض': 35, 'ظ': 35, 'غ': 35
+    };
+
+    const THEME_META = {
+      neon: {
+        id: 'neon',
+        code: 'A',
+        nameAr: 'ليالي نيون',
+        nameEn: 'Neon Play',
+        badge: 'حماسي • عصري • TikTok Ready',
+        desc: 'خلفية ليلية داكنة (#0D0B18) مع بنفسجي حرفنة الكهربائي (#5B2EFF) وتوهج الزمرد (#1DD3B0) والأزرق السماوي (#2D9CFF).',
+        fontNote: 'Alexandria (العناوين والبلاطات) + Cairo (الواجهة)'
+      },
+      majlis: {
+        id: 'majlis',
+        code: 'B',
+        nameAr: 'مجلس الديوان',
+        nameEn: 'Premium Majlis',
+        badge: 'دافئ • ملموس • ألعاب طاولة عائلية',
+        desc: 'لباد أخضر زمردي فاخر (#0E2F25) بإطارات ذهبية نحاسية (#D4A84F) وبلاطات حروف عاجية مجسمة (#FFF8E7) عالية المقروئية.',
+        fontNote: 'Alexandria (البلاطات والعناوين) + Cairo (الواجهة والمحكمة)'
+      },
+      minimal: {
+        id: 'minimal',
+        code: 'C',
+        nameAr: 'صفاء الحروف',
+        nameEn: 'Modern Minimal',
+        badge: 'نظيف • نهاري • تباين حبري فائق',
+        desc: 'سطح ورقي دافئ (#F6F4EE) مع بطاقات بيضاء وإطارات حبرية سوداء (2.5px #18181B) وظلال هندسية صلبة وألوان حرفنة الأربعة.',
+        fontNote: 'Alexandria (الكلمات والبلاطات) + Cairo (النصوص والأزرار)'
+      }
+    };
+
+    const state = {
+      theme: 'neon',          // 'neon' | 'majlis' | 'minimal'
+      viewport: 'mobile',     // 'mobile' | 'desktop' | 'compare'
+      screen: 'match',        // 'home' | 'playselect' | 'create' | 'match' | 'tiles' | 'court'
+      dockMode: 'inventory',  // 'inventory' | 'open'
+      soundEnabled: true,
+
+      // Quick vs Custom Play & Create Match state
+      playFlowType: 'quick',  // 'quick' | 'custom'
+      showAdvancedSettings: false,
+      wordLength: 3,
+      turnDurationSec: 15,
+      winningScore: 150,
+      penaltyPoints: -10,
+      allowReplaceOnReject: true,
+      unifyHamza: true,
+      flexibleTaMarbuta: true,
+
+      // Active Match & Tile Interaction State
+      baseWord: ['ح', 'ي', 'ت'],
+      wordHistory: ['بيت', 'زيت', 'حيت'],
+      selectedSlotIndex: 0, // 0 = rightmost letter in RTL
+      pendingLetter: 'خ',
+      bounceTrigger: false,
+      playerInventory: ['خ', 'و', 'ض', 'ل', 'ة', 'ص', 'م'],
+      players: [
+        { id: 'p1', name: 'سارة', title: 'مؤلفة القواميس 😂', avatar: '👩‍🎨', score: 95, challenges: 3, isTurn: true },
+        { id: 'p2', name: 'فهد', title: 'قناص الاعتراضات 🎯', avatar: '🧔🏻‍♂️', score: 110, challenges: 2, isTurn: false },
+        { id: 'p3', name: 'نورة', title: 'لسان فصيح 📚', avatar: '🧕🏻', score: 125, challenges: 3, isTurn: false },
+        { id: 'p4', name: 'خالد', title: 'ملك الهبد 👑', avatar: '🕶️', score: 70, challenges: 1, isTurn: false }
+      ],
+
+      // Court & Voting State
+      courtSubStep: 'alert', // 'alert' | 'discussion' | 'voting'
+      courtVoteOutcome: 'rejected', // 'accepted' | 'rejected'
+      courtMessages: [
+        { sender: '🧔🏻‍♂️ فهد (المعترض)', role: 'challenger', text: 'يا جماعة وين صارت كلمة «خيت»؟ تأليف صريح عشان تاخذ +35 نقطة حرف الخاء! 😂' },
+        { sender: '👩‍🎨 سارة (المتهمة)', role: 'accused', text: 'والله نقولها في السوالف! مشّوها يا مجلس الحرفنة!' },
+        { sender: '🧕🏻 نورة (قاضية)', role: 'judge', text: 'أول مرة أسمع فيها صراحة.. يلا نصوت!' }
+      ]
+    };
+
+    // Web Audio API Synthesizer (Matches Spec 11.2)
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        if (type === 'tap') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.06);
+          gain.gain.setValueAtTime(0.10, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.07);
+        } else if (type === 'tile') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.09);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.10);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.10);
+        } else if (type === 'submit') {
+          [523.25, 659.25, 783.99].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+            gain.gain.setValueAtTime(0.12, now + idx * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.14);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.06); osc.stop(now + idx * 0.06 + 0.14);
+          });
+        } else if (type === 'challenge') {
+          [440, 310, 440, 290].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+            gain.gain.setValueAtTime(0.12, now + idx * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.10);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.11); osc.stop(now + idx * 0.11 + 0.10);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      const txt = document.getElementById('toastText');
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      const btn = document.getElementById('soundToggleBtn');
+      btn.textContent = state.soundEnabled ? '🔊 الصوت التفاعلي: مفعّل' : '🔇 الصوت التفاعلي: مكتوم';
+      if (state.soundEnabled) playTone('tap');
+    }
+
+    function resetDemoState() {
+      playTone('tap');
+      state.baseWord = ['ح', 'ي', 'ت'];
+      state.wordHistory = ['بيت', 'زيت', 'حيت'];
+      state.selectedSlotIndex = 0;
+      state.pendingLetter = 'خ';
+      state.players[0].score = 95;
+      state.playerInventory = ['خ', 'و', 'ض', 'ل', 'ة', 'ص', 'م'];
+      state.courtSubStep = 'alert';
+      showToast('تمت إعادة ضبط بيانات المحاكاة التفاعلية إلى الحالة الافتراضية');
+      renderAll();
+    }
+
+    function setTheme(themeId) {
+      playTone('tap');
+      state.theme = themeId;
+      renderAll();
+    }
+
+    function setViewport(vp) {
+      playTone('tap');
+      state.viewport = vp;
+      renderAll();
+    }
+
+    function setScreen(scr) {
+      if (scr === 'court') playTone('challenge');
+      else playTone('tap');
+      state.screen = scr;
+      renderAll();
+    }
+
+    function setDockMode(mode) {
+      playTone('tap');
+      state.dockMode = mode;
+      renderAll();
+    }
+
+    function selectSlot(idx) {
+      playTone('tile');
+      state.selectedSlotIndex = idx;
+      state.bounceTrigger = true;
+      renderAll();
+      setTimeout(() => { state.bounceTrigger = false; }, 450);
+    }
+
+    function pickLetter(letter) {
+      playTone('tile');
+      state.pendingLetter = letter;
+      state.bounceTrigger = true;
+      const pts = state.dockMode === 'open' ? 10 : (LETTER_RARITY[letter] || 10);
+      showToast(`معاينة استبدال الحرف رقم ${state.selectedSlotIndex + 1} بالحرف «${letter}» (+${pts} نقطة معلقة)`);
+      renderAll();
+      setTimeout(() => { state.bounceTrigger = false; }, 450);
+    }
+
+    function submitPreviewWord() {
+      if (!state.pendingLetter) {
+        showToast('اختر حرفاً بديلاً أولاً من لوحة الحروف السفلية!');
+        return;
+      }
+      const currentArr = [...state.baseWord];
+      if (currentArr[state.selectedSlotIndex] === state.pendingLetter) {
+        showToast('تنبيه: يجب اختيار حرف مختلف عن الحرف الأصلي في نفس الموضع!');
+        return;
+      }
+      currentArr[state.selectedSlotIndex] = state.pendingLetter;
+      const newWord = currentArr.join('');
+      if (state.wordHistory.includes(newWord)) {
+        showToast(`الكلمة «${newWord}» مستعملة سابقاً في السلسلة!`);
+        return;
+      }
+      playTone('submit');
+      const earned = state.dockMode === 'open' ? 10 : (LETTER_RARITY[state.pendingLetter] || 10);
+      state.baseWord = currentArr;
+      state.wordHistory.push(newWord);
+      state.players[0].score += earned;
+      if (state.dockMode === 'inventory') {
+        const invIdx = state.playerInventory.indexOf(state.pendingLetter);
+        if (invIdx !== -1) {
+          const pool = ARABIC_30_LETTERS.filter(l => !state.playerInventory.includes(l));
+          state.playerInventory[invIdx] = pool[Math.floor(Math.random() * pool.length)] || 'ر';
+        }
+      }
+      state.pendingLetter = null;
+      showToast(`✅ تم اعتماد الكلمة «${newWord}» وإضافة +${earned} نقطة (بانتظار اعتراض المجلس أو انتقال الدور)`);
+      renderAll();
+    }
+
+    function drawRandomCard() {
+      playTone('tile');
+      state.players[0].score = Math.max(0, state.players[0].score - 2);
+      const pool = ARABIC_30_LETTERS.filter(l => !state.playerInventory.includes(l));
+      const newChar = pool[Math.floor(Math.random() * pool.length)] || 'س';
+      state.playerInventory[0] = newChar;
+      state.pendingLetter = newChar;
+      showToast(`🎲 تم سحب حرف جديد «${newChar}» وخصم 2 نقطة من الرصيد`);
+      renderAll();
+    }
+
+    function setWordLengthDemo(len) {
+      playTone('tap');
+      state.wordLength = len;
+      const seeds = {
+        3: { word: ['ح', 'ي', 'ت'], hist: ['بيت', 'زيت', 'حيت'], pending: 'خ' },
+        4: { word: ['ك', 'ت', 'ا', 'ب'], hist: ['عتاب', 'كتاب'], pending: 'ف' },
+        5: { word: ['م', 'ك', 'ت', 'ب', 'ة'], hist: ['مرتبة', 'مكتبة'], pending: 'ع' },
+        6: { word: ['م', 'ف', 'ت', 'ا', 'ح', 'ي'], hist: ['مصباحي', 'مفتاحي'], pending: 'ر' }
+      };
+      const chosen = seeds[len] || seeds[3];
+      state.baseWord = [...chosen.word];
+      state.wordHistory = [...chosen.hist];
+      state.selectedSlotIndex = 0;
+      state.pendingLetter = chosen.pending;
+      renderAll();
+    }
+
+    function addCourtQuickReply(sender, role, text) {
+      playTone('tap');
+      state.courtMessages.push({ sender, role, text });
+      renderAll();
+    }
+
+    function getPreviewWordArray() {
+      const arr = [...state.baseWord];
+      if (state.pendingLetter) {
+        arr[state.selectedSlotIndex] = state.pendingLetter;
+      }
+      return arr;
+    }
+
+    function getRarityBadgeColor(pts) {
+      if (pts >= 35) return 'bg-pink-500/20 text-pink-300 border-pink-400/50';
+      if (pts >= 20) return 'bg-sky-500/20 text-sky-300 border-sky-400/50';
+      if (pts === 15) return 'bg-amber-500/20 text-amber-300 border-amber-400/50';
+      return 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50';
+    }
+
+    // Screen Renderers (Parameterized by themeId so we can render single or 3-way side-by-side!)
+    function renderScreenContent(themeId, isCompactCompare = false) {
+      const meta = THEME_META[themeId];
+      const previewWordArr = getPreviewWordArray();
+      const previewConnected = previewWordArr.join('');
+      const pendingPts = state.pendingLetter
+        ? (state.dockMode === 'open' ? 10 : (LETTER_RARITY[state.pendingLetter] || 10))
+        : 0;
+
+      // 1. HOME SCREEN
+      if (state.screen === 'home') {
+        return `
+          <div class="space-y-3">
+            <!-- Profile & Currency Header -->
+            <div class="h-card p-3 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl border-2" style="border-color: var(--h-accent-gold); background: var(--h-surface-elevated);">
+                  👩‍🎨
+                </div>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-extrabold text-sm">سارة</span>
+                    <span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background: var(--h-accent-secondary); color: #FFF;">مستوى 14</span>
+                  </div>
+                  <div class="text-xs" style="color: var(--h-text-muted);">مؤلفة القواميس 😂</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <div class="px-2.5 py-1 rounded-xl text-xs font-extrabold border" style="background: var(--h-surface-elevated); border-color: var(--h-border-subtle); color: var(--h-accent-gold);">
+                  🪙 1,450
+                </div>
+                <button onclick="showToast('معاينة شاشة الإحصائيات والأوسمة')" class="w-8 h-8 rounded-xl flex items-center justify-center text-sm h-card-elevated">🏆</button>
+                <button onclick="setScreen('create')" class="w-8 h-8 rounded-xl flex items-center justify-center text-sm h-card-elevated">⚙️</button>
+              </div>
+            </div>
+
+            <!-- Brand Hero Banner -->
+            <div class="h-card p-4 text-center relative overflow-hidden" style="background: linear-gradient(135deg, rgba(91,46,255,0.22), rgba(45,156,255,0.14));">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold mb-2" style="background: var(--h-surface-elevated); color: var(--h-accent-gold);">
+                ✨ بدون قاموس آلي • الحكم لأهل المجلس
+              </div>
+              <h2 class="text-2xl font-black tracking-tight">حَرْفَنَة</h2>
+              <p class="text-xs font-bold mt-0.5" style="color: var(--h-accent-primary);">حرف واحد يقلب اللعبة</p>
+              <!-- Mini Animated Tile Demo -->
+              <div class="flex items-center justify-center gap-2 my-3" dir="rtl">
+                <div class="h-tile selected w-12 h-14 flex flex-col items-center justify-center font-black text-lg">
+                  <span>ز</span>
+                  <span class="text-xs opacity-85">ب⬅️ز</span>
+                </div>
+                <div class="h-tile w-12 h-14 flex flex-col items-center justify-center font-black text-lg">
+                  <span>ي</span>
+                </div>
+                <div class="h-tile w-12 h-14 flex flex-col items-center justify-center font-black text-lg">
+                  <span>ت</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 mt-3">
+                <button onclick="state.playFlowType='quick'; setScreen('playselect')" class="h-btn-primary py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
+                  <span>⚡ لعب سريع</span>
+                </button>
+                <button onclick="state.playFlowType='custom'; setScreen('create')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold border-2 transition-all" style="background: var(--h-surface-elevated); border-color: var(--h-border);">
+                  <span>🛠️ جلسة مخصصة</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Join by Room Code & Quick Mode Preference -->
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="setScreen('match')" class="h-card p-3 text-right hover:opacity-95">
+                <div class="text-base">📲 انضم بكود / QR</div>
+                <div class="text-xs mt-0.5" style="color: var(--h-text-muted);">كود الغرفة: #4829</div>
+              </button>
+              <button onclick="setDockMode(state.dockMode === 'inventory' ? 'open' : 'inventory')" class="h-card p-3 text-right hover:opacity-95">
+                <div class="text-base">${state.dockMode === 'inventory' ? '🃏 أوراق الحروف' : '🔓 الوضع الحر'}</div>
+                <div class="text-xs mt-0.5" style="color: var(--h-text-muted);">انقر لتبديل الطور المفضل</div>
+              </button>
+            </div>
+
+            <!-- Online Majlis Friends Strip -->
+            <div class="h-card p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-extrabold">🟢 أصدقاء المجلس المتصلون (4)</span>
+                <span style="color: var(--h-accent-sky);">دعوة سريعة للغرفة</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="h-card-elevated p-2 flex items-center justify-between text-xs">
+                  <span>🧔🏻‍♂️ فهد (جاهز)</span>
+                  <button onclick="showToast('تم إرسال دعوة الغرفة #4829 إلى فهد')" class="px-2 py-0.5 rounded-lg font-bold" style="background: var(--h-accent-primary); color: var(--h-accent-primary-text);">+ ادعُ</button>
+                </div>
+                <div class="h-card-elevated p-2 flex items-center justify-between text-xs">
+                  <span>🧕🏻 نورة (في غرفة)</span>
+                  <button onclick="showToast('تم إرسال دعوة الغرفة #4829 إلى نورة')" class="px-2 py-0.5 rounded-lg font-bold" style="background: var(--h-accent-primary); color: var(--h-accent-primary-text);">+ ادعُ</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 2. QUICK PLAY VS CUSTOM PLAY SELECTION
+      if (state.screen === 'playselect') {
+        return `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-sm">2. اختيار نمط البدء: لعب سريع أم تخصيص المجلس؟</h3>
+              <button onclick="setScreen('home')" class="px-2.5 py-1 rounded-lg text-xs font-bold h-card-elevated">→ الرئيسية</button>
+            </div>
+
+            <!-- Mode Selector Tabs -->
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="state.playFlowType='quick'; renderAll()" class="p-3 rounded-2xl text-right border-2 transition-all ${state.playFlowType === 'quick' ? 'h-btn-primary' : 'h-card'}">
+                <div class="text-sm font-black">⚡ اللعب السريع (Quick Play)</div>
+                <div class="text-xs opacity-85 mt-0.5">بضغطة واحدة • إعدادات السهرة القياسية</div>
+              </button>
+              <button onclick="state.playFlowType='custom'; renderAll()" class="p-3 rounded-2xl text-right border-2 transition-all ${state.playFlowType === 'custom' ? 'h-btn-primary' : 'h-card'}">
+                <div class="text-sm font-black">🛠️ اللعب المخصص (Custom Play)</div>
+                <div class="text-xs opacity-85 mt-0.5">إفصاح تدريجي لقوانين الغرفة والمحكمة</div>
+              </button>
+            </div>
+
+            ${state.playFlowType === 'quick' ? `
+              <!-- Quick Play Card: Minimal Friction -->
+              <div class="h-card p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-extrabold" style="background: var(--h-accent-primary); color: var(--h-accent-primary-text);">جاهز للانطلاق خلال 3 ثوانٍ</span>
+                  <span class="text-xs font-bold" style="color: var(--h-text-muted);">بدون تعقيد إعدادات</span>
+                </div>
+                <div class="text-sm font-extrabold">اختر فقط طور اللعب وطول الكلمة:</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="setDockMode('inventory')" class="p-2.5 rounded-xl text-xs font-bold border-2 ${state.dockMode === 'inventory' ? 'border-amber-400' : 'border-transparent'} h-card-elevated text-right">
+                    <div class="font-extrabold">🃏 طور أوراق الحروف (7)</div>
+                    <div class="text-xs opacity-80">نقاط ندرة (+10 إلى +35) وتكتيك</div>
+                  </button>
+                  <button onclick="setDockMode('open')" class="p-2.5 rounded-xl text-xs font-bold border-2 ${state.dockMode === 'open' ? 'border-amber-400' : 'border-transparent'} h-card-elevated text-right">
+                    <div class="font-extrabold">🔓 الوضع الحر (30 حرفاً)</div>
+                    <div class="text-xs opacity-80">سرعة بديهة (+10 لكل كلمة)</div>
+                  </button>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5">
+                  ${[3,4,5,6].map(n => `
+                    <button onclick="setWordLengthDemo(${n})" class="py-2 rounded-xl text-xs font-extrabold border ${state.wordLength === n ? 'h-btn-primary' : 'h-card-elevated'}">
+                      ${n} حروف
+                    </button>
+                  `).join('')}
+                </div>
+                <div class="h-card-elevated p-2.5 text-xs flex items-center justify-between" style="color: var(--h-text-muted);">
+                  <span>⏱️ الدور: 15ث</span>
+                  <span>🏆 الفوز: 150ن</span>
+                  <span>🚨 الاعتراضات: 3</span>
+                </div>
+                <button onclick="setScreen('match')" class="w-full h-btn-primary py-3 rounded-xl text-sm">
+                  🚀 ابدأ اللعب السريع الآن!
+                </button>
+              </div>
+            ` : `
+              <!-- Custom Play Bridge Card -->
+              <div class="h-card p-4 space-y-3">
+                <div class="text-sm font-extrabold">🛠️ اللعب المخصص مع الإفصاح التدريجي (Progressive Disclosure)</div>
+                <p class="text-xs" style="color: var(--h-text-muted);">
+                  يعرض الإعدادات الأساسية أولاً لعدم إرباك المضيف، مع طيّ قوانين المحكمة والإملاء العربي تحت قسم متقدم اختياري.
+                </p>
+                <button onclick="setScreen('create')" class="w-full h-btn-primary py-3 rounded-xl text-sm">
+                  افتح شاشة تخصيص قوانين الجلسة ⬅️
+                </button>
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      // 3. SESSION CREATION SCREEN (WITH PROGRESSIVE DISCLOSURE)
+      if (state.screen === 'create') {
+        return `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-sm">3. إنشاء جلسة (تخصيص القوانين — إفصاح تدريجي)</h3>
+              <button onclick="setScreen('home')" class="px-2.5 py-1 rounded-lg text-xs font-bold h-card-elevated">→ رجوع</button>
+            </div>
+
+            <!-- Level 1: Essential Settings (Always Visible) -->
+            <div class="h-card p-3.5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold" style="color: var(--h-accent-primary);">القسم الأساسي (يظهر دائماً)</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-lg h-card-elevated">كلمة البذرة: «${state.baseWord.join('')}»</span>
+              </div>
+
+              <!-- Mode -->
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="setDockMode('inventory')" class="p-2.5 rounded-xl text-xs text-right border-2 ${state.dockMode === 'inventory' ? 'h-btn-primary' : 'h-card-elevated'}">
+                  <div class="font-extrabold">🃏 أوراق الحروف (7 أوراق)</div>
+                  <div class="text-xs opacity-85">نقاط حسب ندرة الحرف (+10/+15/+20/+35)</div>
+                </button>
+                <button onclick="setDockMode('open')" class="p-2.5 rounded-xl text-xs text-right border-2 ${state.dockMode === 'open' ? 'h-btn-primary' : 'h-card-elevated'}">
+                  <div class="font-extrabold">🔓 الوضع الحر (30 حرفاً)</div>
+                  <div class="text-xs opacity-85">جميع الحروف الـ 30 متاحة (+10 نقاط)</div>
+                </button>
+              </div>
+
+              <!-- Word Length -->
+              <div>
+                <div class="text-xs font-bold mb-1.5">طول الكلمة الثابت طوال المباراة:</div>
+                <div class="grid grid-cols-5 gap-1.5">
+                  ${[3,4,5,6].map(n => `
+                    <button onclick="setWordLengthDemo(${n})" class="py-2 rounded-xl text-xs font-extrabold ${state.wordLength === n ? 'h-btn-primary' : 'h-card-elevated'}">
+                      ${n} حروف
+                    </button>
+                  `).join('')}
+                  <button onclick="showToast('خيار الكلمة المخصصة: قرار معلق رقم 7 لمالك المنتج')" class="py-2 rounded-xl text-xs font-bold border border-dashed border-amber-400/60 h-card-elevated text-amber-400">
+                    مخصص 🔒
+                  </button>
+                </div>
+              </div>
+
+              <!-- Turn Timer -->
+              <div>
+                <div class="text-xs font-bold mb-1.5">مدة الدور لكل لاعب:</div>
+                <div class="grid grid-cols-4 gap-1.5">
+                  ${[10,15,20,30].map(sec => `
+                    <button onclick="state.turnDurationSec=${sec}; renderAll()" class="py-1.5 rounded-xl text-xs font-extrabold ${state.turnDurationSec === sec ? 'h-btn-primary' : 'h-card-elevated'}">
+                      ${sec} ثانية
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Level 2: Progressive Disclosure Accordion for Advanced Settings -->
+            <div class="h-card p-3.5 space-y-2.5">
+              <button onclick="state.showAdvancedSettings = !state.showAdvancedSettings; renderAll()" class="w-full flex items-center justify-between text-xs font-extrabold">
+                <span>⚙️ إعدادات المجلس المتقدمة والإملاء العربي (Progressive Disclosure)</span>
+                <span class="px-2 py-0.5 rounded-lg h-card-elevated">${state.showAdvancedSettings ? 'إخفاء ▲' : 'عرض الإعدادات المتقدمة ▼'}</span>
+              </button>
+
+              ${state.showAdvancedSettings ? `
+                <div class="pt-2 border-t border-white/10 space-y-2.5 text-xs">
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <div class="font-bold mb-1">نقاط الفوز المستهدفة:</div>
+                      <div class="grid grid-cols-3 gap-1">
+                        ${[100,150,250].map(sc => `
+                          <button onclick="state.winningScore=${sc}; renderAll()" class="py-1.5 rounded-lg font-bold ${state.winningScore === sc ? 'h-btn-primary' : 'h-card-elevated'}">${sc}</button>
+                        `).join('')}
+                      </div>
+                    </div>
+                    <div>
+                      <div class="font-bold mb-1">عقوبة انتهاء الوقت/التخطي:</div>
+                      <div class="grid grid-cols-3 gap-1">
+                        ${[-5,-10,-15].map(p => `
+                          <button onclick="state.penaltyPoints=${p}; renderAll()" class="py-1.5 rounded-lg font-bold ${state.penaltyPoints === p ? 'h-btn-primary' : 'h-card-elevated'}">${p}ن</button>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Toggles -->
+                  <div class="space-y-1.5">
+                    <label class="flex items-center justify-between p-2 rounded-xl h-card-elevated cursor-pointer">
+                      <span>🔄 السماح باستبدال الكلمة خلال 10ث بعد رفض المحكمة</span>
+                      <input type="checkbox" ${state.allowReplaceOnReject ? 'checked' : ''} onchange="state.allowReplaceOnReject=this.checked; renderAll()" class="accent-emerald-400 w-4 h-4" />
+                    </label>
+                    <label class="flex items-center justify-between p-2 rounded-xl h-card-elevated cursor-pointer">
+                      <span>🔤 دمج الهمزات والألف (ا / أ / إ / آ) في المطابقة</span>
+                      <input type="checkbox" ${state.unifyHamza ? 'checked' : ''} onchange="state.unifyHamza=this.checked; renderAll()" class="accent-emerald-400 w-4 h-4" />
+                    </label>
+                    <label class="flex items-center justify-between p-2 rounded-xl h-card-elevated cursor-pointer">
+                      <span>⚖️ مرونة التاء المربوطة والهاء (ة / ه) ومنع التبديل الوهمي</span>
+                      <input type="checkbox" ${state.flexibleTaMarbuta ? 'checked' : ''} onchange="state.flexibleTaMarbuta=this.checked; renderAll()" class="accent-emerald-400 w-4 h-4" />
+                    </label>
+                  </div>
+
+                  <!-- Unresolved Spec Settings Notice -->
+                  <div class="p-2.5 rounded-xl border border-amber-400/50 bg-amber-500/10 text-xs">
+                    <div class="font-extrabold text-amber-300">⚠️ إعدادات معلقة بانتظار اعتماد المالك (القسم 13 من المواصفات):</div>
+                    <div class="opacity-90 mt-0.5">نقاط البداية (0 / 50 / 100) • الحد الأقصى لوقت المباراة (5 / 10 / 15 د) • آلية حسم التعادل في المحكمة.</div>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <button onclick="setScreen('match')" class="w-full h-btn-primary py-3 rounded-xl text-sm">
+              🚀 افتح الغرفة (#4829) وانتقل لساحة اللعب
+            </button>
+          </div>
+        `;
+      }
+
+      // 4. ACTIVE MATCH SCREEN & 5. TILES LAB
+      if (state.screen === 'match' || state.screen === 'tiles') {
+        const isTilesLab = state.screen === 'tiles';
+        return `
+          <div class="space-y-2.5">
+            <!-- 1. Top Match HUD & Players Strip -->
+            <div class="h-card p-2.5 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-extrabold">🏆 الهدف: ${state.winningScore}ن</span>
+                <span class="px-2 py-0.5 rounded-full font-bold h-card-elevated">
+                  ${state.dockMode === 'inventory' ? '🃏 طور أوراق الحروف (7)' : '🔓 الوضع الحر (30 حرفاً)'}
+                </span>
+                <span class="font-bold" style="color: var(--h-accent-gold);">⏱️ 07:45</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5">
+                ${state.players.map(p => `
+                  <div class="p-1.5 rounded-xl text-center border transition-all ${p.isTurn ? 'ring-2 ring-amber-400' : 'opacity-85'}" style="background: var(--h-surface-elevated); border-color: ${p.isTurn ? 'var(--h-accent-gold)' : 'var(--h-border-subtle)'};">
+                    <div class="text-xs font-extrabold truncate">${p.avatar} ${p.name} ${p.isTurn ? '★' : ''}</div>
+                    <div class="text-xs font-black mt-0.5" style="color: var(--h-accent-primary);">${p.score} ن</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 2. Turn Timer Bar & Word Chain Trail -->
+            <div class="h-card p-2.5 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-extrabold" style="color: var(--h-accent-primary);">🟢 دورك الآن يا سارة! (انقري على مربع حرف لتبديله)</span>
+                <span class="font-black px-2 py-0.5 rounded-lg h-card-elevated">⏱️ 12 / ${state.turnDurationSec} ث</span>
+              </div>
+              <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--h-surface-elevated);">
+                <div class="h-full rounded-full" style="width: 72%; background: linear-gradient(90deg, #1DD3B0, #2D9CFF, #5B2EFF);"></div>
+              </div>
+              <div class="flex items-center gap-1.5 flex-wrap text-xs pt-0.5">
+                <span style="color: var(--h-text-muted);">السلسلة:</span>
+                ${state.wordHistory.map((w, idx) => `
+                  <span class="px-2 py-0.5 rounded-lg font-bold ${idx === state.wordHistory.length - 1 ? 'ring-1 ring-amber-400' : ''}" style="background: var(--h-surface-elevated);">
+                    ${w}
+                  </span>
+                  ${idx < state.wordHistory.length - 1 ? '<span class="opacity-60">⬅️</span>' : ''}
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 3. Dual-Layer Arabic Word Stage (Connected Script + Segmented RTL Tiles) -->
+            <div class="h-card p-3.5 text-center space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span style="color: var(--h-text-muted);">معاينة الكلمة العربية المتصلة:</span>
+                ${state.pendingLetter ? `
+                  <span class="px-2.5 py-0.5 rounded-full font-extrabold border" style="background: rgba(255,200,61,0.18); color: var(--h-accent-gold); border-color: var(--h-accent-gold);">
+                    ✨ معاينة حيّة (+${pendingPts} نقطة معلقة)
+                  </span>
+                ` : `
+                  <span class="text-xs" style="color: var(--h-text-muted);">اختر حرفاً من الأسفل للمعاينة</span>
+                `}
+              </div>
+
+              <!-- Connected Word Banner -->
+              <div class="py-2.5 px-5 rounded-2xl inline-block min-w-[170px] border-2" style="background: var(--h-surface-elevated); border-color: ${state.pendingLetter ? 'var(--h-accent-gold)' : 'var(--h-border-subtle)'};">
+                <div class="text-3xl font-black tracking-wide" style="color: ${state.pendingLetter ? 'var(--h-accent-gold)' : 'var(--h-text-primary)'};">
+                  ${previewConnected}
+                </div>
+                <div class="text-xs mt-0.5" style="color: var(--h-text-muted);">
+                  ${state.pendingLetter ? `تبديل الحرف ${state.selectedSlotIndex + 1}: «${state.baseWord[state.selectedSlotIndex]}» ⬅️ «${state.pendingLetter}»` : 'الكلمة الحالية على الطاولة'}
+                </div>
+              </div>
+
+              <!-- Segmented RTL Letter Tiles -->
+              <div class="flex items-center justify-center gap-2.5 pt-2 pb-1" dir="rtl">
+                ${previewWordArr.map((char, idx) => {
+                  const isSel = idx === state.selectedSlotIndex;
+                  const isBounce = isSel && state.bounceTrigger;
+                  return `
+                    <button onclick="selectSlot(${idx})" class="h-tile ${isSel ? 'selected' : ''} ${isBounce ? 'preview-bounce' : ''} w-14 h-16 sm:w-16 sm:h-[70px] flex flex-col items-center justify-between py-1.5 px-1">
+                      <span class="text-2xl font-black leading-none mt-1">${char}</span>
+                      <span class="text-xs font-bold opacity-85">
+                        ${isSel ? (state.pendingLetter ? 'معاينة ✎' : 'محدد ▲') : `حرف ${idx + 1}`}
+                      </span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${isTilesLab ? `
+                <!-- Extra Controls in Tiles Lab View -->
+                <div class="pt-2 border-t border-white/10 flex items-center justify-center gap-2 flex-wrap text-xs">
+                  <span class="font-bold">جرّب تغيير طول الكلمة لمعاينة البلاطات:</span>
+                  ${[3,4,5,6].map(n => `
+                    <button onclick="setWordLengthDemo(${n})" class="px-2.5 py-1 rounded-lg font-extrabold ${state.wordLength === n ? 'h-btn-primary' : 'h-card-elevated'}">${n} حروف</button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- 4. 12-Column Action Bar (5 Cols Challenge + 7 Cols Submit) -->
+            <div class="grid grid-cols-12 gap-2">
+              <button onclick="setScreen('court')" class="col-span-5 py-3 px-2 rounded-2xl text-xs font-black text-white border-2 border-red-300/40 shadow-lg flex items-center justify-center gap-1" style="background: linear-gradient(135deg, #FF3B5C, #B91C1C);">
+                <span>🚨 اعترض! (${state.players[0].challenges})</span>
+              </button>
+              <button onclick="submitPreviewWord()" class="col-span-7 h-btn-primary py-3 px-3 rounded-2xl text-xs font-black flex items-center justify-center gap-1.5 ${state.pendingLetter ? 'ring-2 ring-amber-300' : ''}">
+                <span>✅ اعتمد الكلمة ${state.pendingLetter ? `«${previewConnected}» (+${pendingPts}ن)` : ''}</span>
+              </button>
+            </div>
+
+            <!-- 5. Bottom On-Screen Custom Arabic Dock (Zero Native OS Keyboard) -->
+            <div class="h-card p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap text-xs">
+                <div class="font-extrabold">
+                  ${state.dockMode === 'inventory'
+                    ? `🃏 حروفك الـ 7 الخاصة (اختر بديلاً للحرف ${state.selectedSlotIndex + 1}):`
+                    : `⌨️ لوحة الـ 30 حرفاً العربية الكاملة (شاملة «ة» و «ى»):`}
+                </div>
+                <div class="flex items-center gap-1.5">
+                  ${state.dockMode === 'inventory' ? `
+                    <button onclick="drawRandomCard()" class="px-2.5 py-1 rounded-xl text-xs font-extrabold border border-amber-400/60 h-card-elevated">
+                      🎲 اسحب حرف (-2ن)
+                    </button>
+                  ` : ''}
+                  <button onclick="setDockMode(state.dockMode === 'inventory' ? 'open' : 'inventory')" class="px-2.5 py-1 rounded-xl text-xs font-bold h-card-elevated">
+                    ${state.dockMode === 'inventory' ? 'عرض الـ 30 حرفاً 🔓' : 'عرض الـ 7 أوراق 🃏'}
+                  </button>
+                </div>
+              </div>
+
+              ${state.dockMode === 'inventory' ? `
+                <!-- 7-Card Personal Inventory Dock -->
+                <div class="grid grid-cols-7 gap-1.5" dir="rtl">
+                  ${state.playerInventory.map(letter => {
+                    const pts = LETTER_RARITY[letter] || 10;
+                    const isPicked = state.pendingLetter === letter;
+                    return `
+                      <button onclick="pickLetter('${letter}')" class="p-2 rounded-xl border-2 flex flex-col items-center justify-center transition-all ${isPicked ? 'h-btn-primary -translate-y-1' : 'h-card-elevated hover:opacity-90'}">
+                        <span class="text-base font-black">${letter}</span>
+                        <span class="text-xs font-extrabold mt-0.5 ${isPicked ? '' : 'opacity-90'}">+${pts}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              ` : `
+                <!-- 30-Letter Open Arabic Dock (28 + ة + ى) -->
+                <div class="grid grid-cols-10 gap-1" dir="rtl">
+                  ${ARABIC_30_LETTERS.map(letter => {
+                    const isPicked = state.pendingLetter === letter;
+                    const isSpecial = letter === 'ة' || letter === 'ى';
+                    return `
+                      <button onclick="pickLetter('${letter}')" class="py-1.5 rounded-lg border text-xs font-black flex flex-col items-center justify-center transition-all ${isPicked ? 'h-btn-primary -translate-y-0.5' : 'h-card-elevated'} ${isSpecial ? 'ring-1 ring-amber-400' : ''}">
+                        <span>${letter}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                <div class="text-xs flex items-center justify-between pt-1" style="color: var(--h-text-muted);">
+                  <span>✅ تم تضمين «ة» (التاء المربوطة) و«ى» (الألف المقصورة) لحل مشكلة اقتطاع slice(0,28).</span>
+                  <span>🔒 بدون كيبورد الهاتف الأصلي</span>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      // 6. CHALLENGE, DISCUSSION COURT & VOTING INTERFACE
+      if (state.screen === 'court') {
+        return `
+          <div class="space-y-3">
+            <!-- Sub-step Navigation inside Court Flow -->
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="state.courtSubStep='alert'; playTone('challenge'); renderAll()" class="py-2 px-2 rounded-xl text-xs font-extrabold border ${state.courtSubStep === 'alert' ? 'h-btn-primary' : 'h-card'}">
+                6A. 🚨 إنذار الاعتراض
+              </button>
+              <button onclick="state.courtSubStep='discussion'; playTone('tap'); renderAll()" class="py-2 px-2 rounded-xl text-xs font-extrabold border ${state.courtSubStep === 'discussion' ? 'h-btn-primary' : 'h-card'}">
+                6B. ⚖️ قاعة النقاش (14ث)
+              </button>
+              <button onclick="state.courtSubStep='voting'; playTone('tap'); renderAll()" class="py-2 px-2 rounded-xl text-xs font-extrabold border ${state.courtSubStep === 'voting' ? 'h-btn-primary' : 'h-card'}">
+                6C. 🗳️ التصويت والحكم (6ث)
+              </button>
+            </div>
+
+            ${state.courtSubStep === 'alert' ? `
+              <!-- 6A: Challenge Alert Screen -->
+              <div class="h-card siren-frame p-4 text-center space-y-3">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-red-500/20 text-red-300 border border-red-400/50">
+                  ⚠️ توقف مؤقت الدور فوراً عند 12 ثانية!
+                </div>
+                <div class="text-3xl">🚨 ⚖️ 🚨</div>
+                <h3 class="text-lg font-black">اعتراض رسمي في المجلس!</h3>
+                <p class="text-xs" style="color: var(--h-text-muted);">
+                  اعترض <strong class="text-red-400">🧔🏻‍♂️ فهد</strong> على الكلمة التي اعتمدتها <strong class="text-sky-400">👩‍🎨 سارة</strong>
+                </p>
+
+                <!-- Disputed Word Comparison -->
+                <div class="h-card-elevated p-3 space-y-2">
+                  <div class="text-xs" style="color: var(--h-text-muted);">الكلمة محل النزاع (تبديل الحرف الأول يميناً):</div>
+                  <div class="flex items-center justify-center gap-3 text-xl font-black">
+                    <span class="px-3 py-1.5 rounded-xl bg-black/20 line-through opacity-75">حيت</span>
+                    <span>⬅️</span>
+                    <span class="px-4 py-1.5 rounded-xl border-2 border-red-400 text-red-300 bg-red-500/15">خيت (+35ن)</span>
+                  </div>
+                </div>
+
+                <div class="space-y-2 pt-1">
+                  <button onclick="state.courtSubStep='discussion'; renderAll()" class="w-full h-btn-primary py-3 rounded-xl text-xs font-black">
+                    🎙️ ادخل قاعة النقاش والمحكمة (14 ثانية) ⬅️
+                  </button>
+                  <button onclick="state.courtSubStep='voting'; renderAll()" class="w-full py-2.5 rounded-xl text-xs font-bold h-card-elevated">
+                    تخطي النقاش والانتقال للتصويت مباشرة 🗳️
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+
+            ${state.courtSubStep === 'discussion' ? `
+              <!-- 6B: Discussion Courtroom -->
+              <div class="h-card p-3.5 space-y-3">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-black">⚖️ محكمة الكلمات (جلسة استماع ودفاع)</span>
+                  <span class="px-2.5 py-1 rounded-lg font-black bg-amber-500/20 text-amber-300 border border-amber-400/40">⏱️ باقي 14 ثانية</span>
+                </div>
+
+                <div class="h-card-elevated p-2.5 flex items-center justify-between text-xs">
+                  <span>المعترض: <strong>🧔🏻‍♂️ فهد</strong></span>
+                  <span class="font-black text-sm px-2.5 py-0.5 rounded-lg border border-red-400/50">«خيت»</span>
+                  <span>المتهمة: <strong>👩‍🎨 سارة</strong></span>
+                </div>
+
+                <!-- Live Court Chat Feed -->
+                <div class="space-y-1.5 max-h-44 overflow-y-auto p-2 rounded-xl" style="background: rgba(0,0,0,0.18);">
+                  ${state.courtMessages.map(m => `
+                    <div class="p-2 rounded-xl text-xs border ${m.role === 'challenger' ? 'border-red-400/40 bg-red-500/10' : m.role === 'accused' ? 'border-sky-400/40 bg-sky-500/10' : 'border-white/10 bg-white/5'}">
+                      <div class="font-extrabold mb-0.5">${m.sender}:</div>
+                      <div>${m.text}</div>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <!-- 4 Quick Defense / Objection Chips -->
+                <div>
+                  <div class="text-xs font-bold mb-1.5" style="color: var(--h-text-muted);">أرسل حجة سريعة بنقرة واحدة (جرّب النقر):</div>
+                  <div class="grid grid-cols-2 gap-1.5 text-xs">
+                    <button onclick="addCourtQuickReply('👩‍🎨 سارة', 'accused', '📚 كلمة فصحى 100% وموجودة في المعجم!')" class="p-2 rounded-xl font-bold h-card-elevated text-right hover:opacity-90">📚 كلمة فصحى 100%!</button>
+                    <button onclick="addCourtQuickReply('👩‍🎨 سارة', 'accused', '🗣️ معروفة بلهجتنا ونقولها دايم!')" class="p-2 rounded-xl font-bold h-card-elevated text-right hover:opacity-90">🗣️ معروفة بلهجتنا!</button>
+                    <button onclick="addCourtQuickReply('🧔🏻‍♂️ فهد', 'challenger', '😂 من وين ألفتيها؟ هبد واضح!')" class="p-2 rounded-xl font-bold h-card-elevated text-right hover:opacity-90">😂 من وين ألفتيها؟!</button>
+                    <button onclick="addCourtQuickReply('🕶️ خالد', 'judge', '🤔 يلا نصوت ونحسمها بالأغلبية!')" class="p-2 rounded-xl font-bold h-card-elevated text-right hover:opacity-90">🤔 يلا نصوت ونحسمها!</button>
+                  </div>
+                </div>
+
+                <button onclick="state.courtSubStep='voting'; renderAll()" class="w-full h-btn-primary py-2.5 rounded-xl text-xs font-black">
+                  🗳️ انتقل للتصويت الحاسم الآن (6 ثوانٍ) ⬅️
+                </button>
+              </div>
+            ` : ''}
+
+            ${state.courtSubStep === 'voting' ? `
+              <!-- 6C: Majority Voting & Resolution -->
+              <div class="h-card p-3.5 space-y-3">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-black">🗳️ تصويت الأغلبية الحاسم</span>
+                  <span class="px-2.5 py-1 rounded-lg font-black bg-red-500/20 text-red-300">⏱️ 06 ثوانٍ</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <!-- Accept Vote Button -->
+                  <button onclick="state.courtVoteOutcome='accepted'; playTone('submit'); renderAll()" class="p-3 rounded-2xl border-2 text-right transition-all ${state.courtVoteOutcome === 'accepted' ? 'border-emerald-400 bg-emerald-500/20' : 'h-card-elevated'}">
+                    <div class="text-sm font-black text-emerald-400">✅ كلمة مقبولة</div>
+                    <div class="text-xs opacity-85 mt-0.5">مشّوها لها! (تبقى الكلمة والنقاط)</div>
+                    <div class="flex items-center gap-1 mt-2 text-xs font-bold">
+                      <span>👩‍🎨 سارة</span>
+                      ${state.courtVoteOutcome === 'accepted' ? '<span>• 🧕🏻 نورة • 🕶️ خالد (3)</span>' : '<span>(1)</span>'}
+                    </div>
+                  </button>
+
+                  <!-- Reject Vote Button -->
+                  <button onclick="state.courtVoteOutcome='rejected'; playTone('challenge'); renderAll()" class="p-3 rounded-2xl border-2 text-right transition-all ${state.courtVoteOutcome === 'rejected' ? 'border-red-400 bg-red-500/20' : 'h-card-elevated'}">
+                    <div class="text-sm font-black text-red-400">❌ كلمة مرفوضة</div>
+                    <div class="text-xs opacity-85 mt-0.5">تأليف غير مقبول! (تُسحب الكلمة)</div>
+                    <div class="flex items-center gap-1 mt-2 text-xs font-bold">
+                      <span>🧔🏻‍♂️ فهد</span>
+                      ${state.courtVoteOutcome === 'rejected' ? '<span>• 🧕🏻 نورة • 🕶️ خالد (3)</span>' : '<span>(1)</span>'}
+                    </div>
+                  </button>
+                </div>
+
+                <!-- Dynamic Resolution Box -->
+                ${state.courtVoteOutcome === 'accepted' ? `
+                  <div class="p-3 rounded-xl border border-emerald-400/50 bg-emerald-500/10 space-y-2 text-xs">
+                    <div class="font-extrabold text-emerald-300">🎉 حكمت المحكمة بقبول الكلمة «خيت» (3 مقابل 1)!</div>
+                    <div>تحتفظ سارة بـ +35 نقطة، ويخسر فهد محاولة اعتراض واحدة.</div>
+                    <button onclick="setScreen('match')" class="w-full h-btn-primary py-2.5 rounded-xl text-xs">
+                      العودة لساحة اللعب وإكمال الجولة ⬅️
+                    </button>
+                  </div>
+                ` : `
+                  <div class="p-3 rounded-xl border border-red-400/50 bg-red-500/10 space-y-2 text-xs">
+                    <div class="font-extrabold text-red-300">⚖️ حكمت المحكمة برفض الكلمة «خيت» (3 مقابل 1)!</div>
+                    <div>تعود الكلمة السابقة <strong>«حيت»</strong> إلى الطاولة، وتُخيّر سارة خلال 10 ثوانٍ بين:</div>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                      <button onclick="setScreen('match'); showToast('عادت الكلمة إلى «حيت» — اختر حرفاً صحيحاً خلال 10 ثوانٍ')" class="h-btn-primary py-2.5 px-2 rounded-xl text-xs">
+                        🔄 استبدل الكلمة الآن (10ث)
+                      </button>
+                      <button onclick="state.players[0].score = Math.max(0, state.players[0].score + state.penaltyPoints); setScreen('match'); showToast('تم تخطي الدور وخصم عقوبة الرفض')" class="py-2.5 px-2 rounded-xl font-extrabold border border-red-400/50 h-card-elevated text-xs">
+                        ⏭️ تخطَّ الدور (${state.penaltyPoints}ن)
+                      </button>
+                    </div>
+                  </div>
+                `}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function renderSingleDeviceFrame(themeId, isDesktop) {
+      const meta = THEME_META[themeId];
+      if (!isDesktop) {
+        // Mobile Portrait Frame (< 640px simulation)
+        return `
+          <div class="flex flex-col lg:flex-row items-start justify-center gap-5">
+            <!-- Mobile Device Frame -->
+            <div class="w-full max-w-[420px] mx-auto rounded-[28px] p-3.5 border-4 shadow-2xl harfana-stage theme-${themeId}" style="border-color: var(--h-border);">
+              <div class="flex items-center justify-between text-xs pb-2 mb-2 border-b border-white/10">
+                <span class="font-black">${meta.code}. ${meta.nameAr} (${meta.nameEn})</span>
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold h-card-elevated">📱 جوال 100dvh</span>
+              </div>
+              ${renderScreenContent(themeId, false)}
+            </div>
+
+            <!-- Side Context Panel for Current Theme & Screen -->
+            <div class="w-full lg:flex-1 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-sm">🎨 خصائص التوجه الحالي: ${meta.code}. ${meta.nameAr} (${meta.nameEn})</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border border-[var(--border)]">${meta.badge}</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)]">${meta.desc}</p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)]">
+                  <div class="font-bold">اللون الأساسي</div>
+                  <div class="flex items-center gap-1.5 mt-1">
+                    <span class="w-4 h-4 rounded-md inline-block" style="background:#5B2EFF"></span>
+                    <code>#5B2EFF</code>
+                  </div>
+                </div>
+                <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)]">
+                  <div class="font-bold">الأزرق السماوي</div>
+                  <div class="flex items-center gap-1.5 mt-1">
+                    <span class="w-4 h-4 rounded-md inline-block" style="background:#2D9CFF"></span>
+                    <code>#2D9CFF</code>
+                  </div>
+                </div>
+                <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)]">
+                  <div class="font-bold">الزمردي النعناعي</div>
+                  <div class="flex items-center gap-1.5 mt-1">
+                    <span class="w-4 h-4 rounded-md inline-block" style="background:#1DD3B0"></span>
+                    <code>#1DD3B0</code>
+                  </div>
+                </div>
+                <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)]">
+                  <div class="font-bold">الذهبي الشمسي</div>
+                  <div class="flex items-center gap-1.5 mt-1">
+                    <span class="w-4 h-4 rounded-md inline-block" style="background:#FFC83D"></span>
+                    <code>#FFC83D</code>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Interactive Guide -->
+              <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-1.5 text-xs">
+                <div class="font-extrabold">💡 جرّب التفاعلات الحية داخل شاشة الجوال:</div>
+                <ul class="list-disc list-inside space-y-1 text-[var(--muted-foreground)]">
+                  <li>انقر على أي مربع حرف في كلمة <strong>«${state.baseWord.join('')}»</strong> لترى حركة الرفع الفيزيائية (<code>translateY(-8px) scale(1.06)</code>).</li>
+                  <li>اختر حرفاً من لوحة الـ 7 أوراق أو حوّل إلى <strong>الوضع الحر (30 حرفاً شاملة «ة» و «ى»)</strong> لمعاينة الكلمة متصلة فوق البلاطات.</li>
+                  <li>اضغط <strong>«✅ اعتمد الكلمة»</strong> لتحديث السلسلة والنقاط، أو اضغط <strong>«🚨 اعترض!»</strong> لتجربة محكمة الكلمات والتصويت.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Desktop 12-Column Broadcast Arena (> 1024px layout from Spec 12.2)
+      return `
+        <div class="rounded-[24px] p-4 border-4 shadow-2xl harfana-stage theme-${themeId}" style="border-color: var(--h-border);">
+          <div class="flex items-center justify-between text-xs pb-3 mb-3 border-b border-white/10">
+            <div class="flex items-center gap-2">
+              <span class="font-black text-sm">💻 تخطيط سطح المكتب العريض (12-Column Broadcast Tabletop Arena)</span>
+              <span class="px-2.5 py-0.5 rounded-full font-bold h-card-elevated">${meta.code}. ${meta.nameAr}</span>
+            </div>
+            <span class="text-xs" style="color: var(--h-text-muted);">كود الغرفة: #4829 • الرابط: harfana.habdxhabd.online/?room=4829</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <!-- Right Column (3 Cols): Players, Leaderboard, Room Code -->
+            <div class="lg:col-span-3 space-y-3">
+              <div class="h-card p-3 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-extrabold">🟢 لاعبو المجلس (4/6)</span>
+                  <span class="px-2 py-0.5 rounded-lg font-bold h-card-elevated">#4829</span>
+                </div>
+                <div class="space-y-1.5">
+                  ${state.players.map(p => `
+                    <div class="p-2 rounded-xl flex items-center justify-between text-xs border ${p.isTurn ? 'ring-2 ring-amber-400' : ''}" style="background: var(--h-surface-elevated); border-color: var(--h-border-subtle);">
+                      <div>
+                        <div class="font-extrabold">${p.avatar} ${p.name} ${p.isTurn ? '★' : ''}</div>
+                        <div class="text-xs opacity-75">${p.title}</div>
+                      </div>
+                      <div class="text-left">
+                        <div class="font-black" style="color: var(--h-accent-primary);">${p.score} ن</div>
+                        <div class="text-xs opacity-75">🚨 ${p.challenges}</div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Center Column (6 Cols): Active Screen Stage -->
+            <div class="lg:col-span-6">
+              ${renderScreenContent(themeId, false)}
+            </div>
+
+            <!-- Left Column (3 Cols): Word History Chain + Live Court Log + Keyboard Shortcuts -->
+            <div class="lg:col-span-3 space-y-3">
+              <div class="h-card p-3 space-y-2">
+                <div class="text-xs font-extrabold">🔗 سجل تطور الكلمات (${state.wordHistory.length})</div>
+                <div class="flex flex-wrap gap-1.5 text-xs">
+                  ${state.wordHistory.map((w, i) => `
+                    <span class="px-2.5 py-1 rounded-lg font-bold h-card-elevated">${i + 1}. ${w}</span>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="h-card p-3 space-y-2">
+                <div class="text-xs font-extrabold">⚖️ سجل نقاش المحكمة السريع</div>
+                <div class="space-y-1.5 text-xs">
+                  ${state.courtMessages.slice(-2).map(m => `
+                    <div class="p-2 rounded-lg h-card-elevated">
+                      <div class="font-bold">${m.sender}</div>
+                      <div class="opacity-85">${m.text}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="h-card p-3 space-y-1.5 text-xs">
+                <div class="font-extrabold">⌨️ اختصارات الكيبورد للكمبيوتر</div>
+                <div class="flex justify-between"><span>تحديد خانة الحرف (RTL):</span><code>[1 - 6]</code></div>
+                <div class="flex justify-between"><span>اعتماد الكلمة الجديدة:</span><code>[Enter]</code></div>
+                <div class="flex justify-between"><span>تفعيل 🚨 اعترض فوراً:</span><code>[Space]</code></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSideBySideComparison() {
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+          ${['neon', 'majlis', 'minimal'].map(tId => {
+            const m = THEME_META[tId];
+            return `
+              <div class="rounded-[24px] p-3 border-4 shadow-xl harfana-stage theme-${tId}" style="border-color: var(--h-border);">
+                <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/15">
+                  <div>
+                    <div class="text-xs font-black">${m.code}. ${m.nameAr} (${m.nameEn})</div>
+                    <div class="text-xs opacity-80">${m.badge}</div>
+                  </div>
+                  <button onclick="setTheme('${tId}'); setViewport('mobile')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold h-btn-primary">
+                    تكبير  🔍
+                  </button>
+                </div>
+                ${renderScreenContent(tId, true)}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function updateControlHighlights() {
+      ['neon', 'majlis', 'minimal'].forEach(t => {
+        const btn = document.getElementById('themeBtn-' + t);
+        if (!btn) return;
+        if (state.theme === t) {
+          btn.className = 'px-2.5 py-2 rounded-xl text-xs font-bold border-2 text-right transition-all border-[#5B2EFF] bg-[#5B2EFF]/15 text-[var(--foreground)]';
+        } else {
+          btn.className = 'px-2.5 py-2 rounded-xl text-xs font-bold border text-right transition-all border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)]';
+        }
+      });
+
+      ['mobile', 'desktop', 'compare'].forEach(vp => {
+        const btn = document.getElementById('vpBtn-' + vp);
+        if (!btn) return;
+        if (state.viewport === vp) {
+          btn.className = 'px-2.5 py-2 rounded-xl text-xs font-bold border-2 text-center transition-all border-[#2D9CFF] bg-[#2D9CFF]/15 text-[var(--foreground)]';
+        } else {
+          btn.className = 'px-2.5 py-2 rounded-xl text-xs font-bold border text-center transition-all border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)]';
+        }
+      });
+
+      ['inventory', 'open'].forEach(dm => {
+        const btn = document.getElementById('dockBtn-' + dm);
+        if (!btn) return;
+        if (state.dockMode === dm) {
+          btn.className = 'px-2.5 py-2 rounded-xl text-xs font-bold border-2 text-center transition-all border-[#1DD3B0] bg-[#1DD3B0]/15 text-[var(--foreground)]';
+        } else {
+          btn.className = 'px-2.5 py-2 rounded-xl text-xs font-bold border text-center transition-all border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)]';
+        }
+      });
+
+      ['home', 'playselect', 'create', 'match', 'tiles', 'court'].forEach(sc => {
+        const btn = document.getElementById('scrBtn-' + sc);
+        if (!btn) return;
+        if (state.screen === sc) {
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 transition-all border-[#FFC83D] bg-[#5B2EFF] text-white';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border transition-all border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:opacity-90';
+        }
+      });
+    }
+
+    function renderAll() {
+      updateControlHighlights();
+      const container = document.getElementById('mainStageContainer');
+      if (!container) return;
+      if (state.viewport === 'compare') {
+        container.innerHTML = renderSideBySideComparison();
+      } else {
+        container.innerHTML = renderSingleDeviceFrame(state.theme, state.viewport === 'desktop');
+      }
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
