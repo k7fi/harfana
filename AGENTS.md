@@ -16,7 +16,7 @@ For domain, UI, and technical context, consult:
 - [`docs/TESTING.md`](docs/TESTING.md) — Verification standards (`Vitest` + `Playwright`).
 
 ## 2. Current Project State (Truthfulness Rule)
-- **Status:** Phase 1 (Repository Foundation, Documentation & GitHub Setup) is complete. Ready for OpenAI Codex to take over Phase 2.
+- **Status:** Phase 1 (Repository Foundation, Documentation & GitHub Synchronization) is complete. Private GitHub repository `https://github.com/k7fi/harfana` is configured as `origin`, authenticated via Git Credential Manager (`k7fi`), and synchronized on branch `main` (initial foundation commit `f99e08e766de3f2ce745c6043e5e0c0fce30e335` followed by the GitHub sync handoff commit). Phase 2 has not started.
 - **Application Code:** **Not started.** No frontend scaffold, backend server, or `package.json` exists yet.
 - **Specification Completeness:** `docs/GAME_DESIGN_SPEC.md` contains the verbatim supplied specification, which is missing Sections 1–11 (starts at `<!-- ... existing code ... -->` with rows 9–11 of the screens table and all of Section 12). Do not fabricate missing rules without owner confirmation or explicit default documentation.
 - **Tech Stack Status:** Proposed stack (`React + TypeScript + Vite`, `Tailwind CSS`, `Zustand`, `Vitest + Playwright`) is **provisional** (`ADR-003`). The multiplayer backend (`ADR-004`) and final deployment architecture (`ADR-006`) remain **open architectural decisions**.
